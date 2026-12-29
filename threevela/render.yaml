@@ -1,0 +1,105 @@
+# Two Render services from one repo.
+# Static site: frontend/   Web service: server/  → https://threevela-backend.onrender.com
+services:
+  - type: web
+    name: threevela-backend
+    runtime: node
+    rootDir: server
+    plan: starter
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SERVE_STATIC
+        value: "0"
+      - key: SUPABASE_URL
+        value: https://zyckrocnxwvpfemaieoi.supabase.co
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: SITE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
+      - key: BREVO_SENDER_NAME
+        value: 3vela
+      - key: OTP_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-4-5
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHANNEL_ID
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: 3vela Admin
+
+  - type: web
+    name: threevela-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: echo 3vela static site
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /login
+        destination: /login.html
+      - type: rewrite
+        source: /signup
+        destination: /signup.html
+      - type: rewrite
+        source: /verify
+        destination: /verify.html
+      - type: rewrite
+        source: /forgot
+        destination: /forgot.html
+      - type: rewrite
+        source: /dashboard
+        destination: /dashboard.html
+      - type: rewrite
+        source: /consult
+        destination: /consult.html
+      - type: rewrite
+        source: /admin
+        destination: /admin.html
+      - type: rewrite
+        source: /help
+        destination: /help.html
+      - type: rewrite
+        source: /terms
+        destination: /terms.html
+      - type: rewrite
+        source: /privacy
+        destination: /privacy.html
+      - type: rewrite
+        source: /auth/callback
+        destination: /auth/callback.html
+      - type: rewrite
+        source: /p/*
+        destination: /index.html
+      - type: rewrite
+        source: /category/*
+        destination: /index.html

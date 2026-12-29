@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset password · 3vela</title>
+  <link rel="icon" href="/assets/favicon-32.png">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="auth-body" data-page="forgot">
+  <header class="site-auth-header">
+    <div class="inner">
+      <a class="brand" href="/"><img src="/assets/logo.png" alt="3vela"><span>Search less, find more</span></a>
+    </div>
+  </header>
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Reset password</h1>
+      <p class="muted small mt-1">We'll email a code if an account exists for this address.</p>
+      <form class="mt-3" id="auth-form">
+        <div class="field">
+          <label class="label" for="email">Email address</label>
+          <input class="input" id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" id="submit" type="submit">Send reset code</button>
+        <p class="form-ok" id="form-success" role="status"></p>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+      <p class="muted small center mt-3"><a href="/login.html">Back to sign in</a></p>
+    </div>
+  </main>
+  <script src="/js/config.js"></script>
+    <script src="/js/icons.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

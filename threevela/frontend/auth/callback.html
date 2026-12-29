@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Completing sign-in · 3vela</title><link rel="stylesheet" href="/css/app.css"></head>
+<body><header class="site-auth-header"><div class="inner"><a class="brand" href="/"><img src="/assets/logo.png" alt="3vela"><span>Search less, find more</span></a></div></header>
+<main class="callback-main"><h1>Completing your sign-in…</h1><p id="message">Please wait while we securely verify your account.</p></main>
+<script src="/js/config.js"></script>
+<script>
+(async () => {
+  const msg = document.getElementById("message");
+  const api = (window.THREEVELA && window.THREEVELA.apiBase) || "https://threevela-backend.onrender.com";
+  const post = (path, body) => fetch(api + path, { method: "POST", headers: { "content-type": "application/json" }, credentials: "include", body: JSON.stringify(body) });
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.has("token_hash")) {
+      const r = await post("/api/auth/callback/verify", { token_hash: q.get("token_hash"), type: q.get("type") || "email" });
+      const d = await r.json();
+      if (!r.ok) throw Error(d.error || "Confirmation link invalid or expired");
+      location.replace("/dashboard.html");
+      return;
+    }
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+    const access = hash.get("access_token");
+    if (access) {
+      const r = await post("/api/auth/session", { access_token: access, refresh_token: hash.get("refresh_token") || "" });
+      const d = await r.json();
+      if (!r.ok) throw Error(d.error || "Email confirmation failed");
+      history.replaceState({}, "", location.pathname);
+      location.replace("/dashboard.html");
+      return;
+    }
+    const code = q.get("code");
+    const verifier = sessionStorage.getItem("3vela-pkce");
+    if (!code || !verifier) throw Error("This sign-in link is incomplete. Please try again.");
+    const r = await post("/api/auth/oauth/exchange", { code, verifier });
+    const d = await r.json();
+    if (!r.ok) throw Error(d.error || "Google sign-in failed");
+    sessionStorage.removeItem("3vela-pkce");
+    location.replace("/dashboard.html");
+  } catch (e) { msg.textContent = e.message; }
+})();
+</script></body></html>
